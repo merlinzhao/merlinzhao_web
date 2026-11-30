@@ -29,7 +29,7 @@ const SCRAMBLE_CHARS = "!<>-_\\/[]{}—=+*^?#________ancdefghijklmnopqrstuvwxyz"
 
 // Subtitle phrases cycled under the title
 const PHRASES = [
-  "Software Engineer",
+  "Senior Software Engineer",
   "New York, NY",
   "hello world!",
   "Bubble | Zoom | IBM | AMD",

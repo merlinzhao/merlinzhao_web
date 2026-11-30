@@ -2,7 +2,7 @@
   <div class="background">
     <div class="aboutCenter" id="scroll_about">
       <p class="headingTwo headlineText">
-        Software Engineer
+        Senior Software Engineer
         <br />Chipotle Lover
       </p>
       <p
@@ -48,7 +48,8 @@
         </div>
       </div>
       <p class="regText" style="color: #737780; max-width: 850px">
-        I turn complex problems into software that feels effortless. Fast,
+        As a Senior Software Engineer, I turn complex problems into software
+        that feels effortless. Fast,
         reliable, and built to last, that's the standard I hold every project
         to. Behind every system I build are real people counting on it to just
         work, and that's what keeps me going. I'm always ready for the next big
