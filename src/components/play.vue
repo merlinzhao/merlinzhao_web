@@ -5,7 +5,7 @@
         <i class="fas fa-arrow-left" /> Home
       </router-link>
       <a
-        href="https://github.com/merlinzhao/space-esc"
+        :href="info.github"
         target="_blank"
         rel="noopener"
         class="backLink"
@@ -14,24 +14,32 @@
       </a>
     </div>
 
-    <h1 class="title">SPACE ESCAPE</h1>
-    <p class="hint">
-      Click the game to start. Arrow keys or WASD to move, Space to shoot.
-      Reach 1000 points to escape!
-    </p>
+    <h1 class="title">{{ info.title.toUpperCase() }}</h1>
+    <p class="hint">{{ info.hint }}</p>
 
-    <div class="gameBox">
-      <game-player />
+    <div class="gameBox" :style="{ maxWidth: info.width + 'px' }">
+      <game-player :game="game" :key="game" />
     </div>
   </div>
 </template>
 
 <script>
 import gamePlayer from "./game-player.vue";
+import games from "../games.js";
 
 export default {
   name: "play",
   components: { gamePlayer },
+  computed: {
+    // /play is Space Escape; /play/<game> picks another game from games.js
+    game() {
+      const g = this.$route.params.game;
+      return games[g] ? g : "space-esc";
+    },
+    info() {
+      return games[this.game];
+    },
+  },
   mounted() {
     window.scrollTo(0, 0);
   },
@@ -87,7 +95,8 @@ export default {
 .gameBox {
   width: 100%;
   max-width: 900px;
-  height: min(780px, calc(100vh - 200px));
+  height: calc(100vh - 200px);
+  max-height: 780px;
   min-height: 260px;
 }
 

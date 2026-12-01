@@ -65,6 +65,25 @@
         :thisId="'Navid'"
         :linkName="'View on Devpost'"
       />
+      <!-- playable Super Break-Out card, after the last project -->
+      <expCard
+        :imgURL="'none'"
+        :backgroundColor="'#000'"
+        :projectTitle="'Super Break-Out'"
+        :subHeading="'Playable in your browser on desktop'"
+        :bodyText="'My two-player take on the arcade classic, written in Python and compiled to run on the web. Clear all 108 blocks to win, and hit the white block for a bonus life. Player 1 uses the arrow keys, Player 2 uses A and D.'"
+        :icons="['Python']"
+        :gitLink="'https://github.com/merlinzhao/Break-Out'"
+        :externalLink="['/play/break-out', 'Play full page']"
+        :linkName="'Play full page'"
+        :linkIcon="'fas fa-expand'"
+        :thisId="'expCardBreakOut'"
+        stacked
+      >
+        <template #photo>
+          <game-player game="break-out" posterColor="#000" />
+        </template>
+      </expCard>
       <div class="gitBox" onclick="window.open('http://www.github.com/merlinzhao')">
         <p class="headingThree proof1">The proof is in the...</p>
         <p class="headingTwo proof2"><i class="fab fa-github"></i> GitHub</p>
