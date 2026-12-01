@@ -1,13 +1,13 @@
 <template>
-  <!-- Fills whatever box it is put in and fits the 900x780 game inside it -->
+  <!-- Fills whatever box it is put in and fits the game inside it -->
   <div class="gamePlayer">
-    <div class="gameFrame">
+    <div class="gameFrame" :style="frameStyle">
       <iframe
         v-if="started"
         ref="game"
         :src="gameUrl"
         @load="onGameLoad"
-        title="Space Escape"
+        :title="info.title"
         allow="autoplay; fullscreen; gamepad"
         allowfullscreen
       ></iframe>
@@ -21,8 +21,8 @@
         <i class="fas fa-desktop mobileIcon" />
         <p class="mobileTitle">Desktop only</p>
         <p class="mobileText">
-          Space Escape is played with a keyboard. Open this page on a desktop
-          or laptop to play.
+          {{ info.title }} is played with a keyboard. Open this page on a
+          desktop or laptop to play.
         </p>
       </div>
     </div>
@@ -30,9 +30,16 @@
 </template>
 
 <script>
+import games from "../games.js";
+
 export default {
   name: "gamePlayer",
   props: {
+    // which game to show, a key in src/games.js
+    game: {
+      type: String,
+      default: "space-esc",
+    },
     // fills the space around the picture before the game starts
     posterColor: {
       type: String,
@@ -41,17 +48,25 @@ export default {
   },
   data() {
     return {
-      // the game is ~6 MB, so it only loads once the visitor presses Play
+      // games are several MB, so one only loads once the visitor presses Play
       started: false,
-      gameUrl: process.env.BASE_URL + "space-esc/index.html",
     };
   },
   computed: {
+    info() {
+      return games[this.game];
+    },
+    gameUrl() {
+      return process.env.BASE_URL + this.info.folder + "/index.html";
+    },
+    // the game's own width:height, used to size the frame
+    frameStyle() {
+      return { "--game-ratio": this.info.width / this.info.height };
+    },
     posterStyle() {
       return {
         backgroundColor: this.posterColor,
-        backgroundImage:
-          "url(" + require("../assets/images/SpacePic.png") + ")",
+        backgroundImage: "url(" + this.info.poster + ")",
       };
     },
   },
@@ -87,10 +102,10 @@ export default {
   justify-content: center;
 }
 
-/* largest 900:780 box that fits the space it is given */
+/* largest game-shaped box that fits the space it is given */
 .gameFrame {
-  width: min(100cqw, 100cqh * 900 / 780);
-  aspect-ratio: 900 / 780;
+  width: min(100cqw, 100cqh * var(--game-ratio));
+  aspect-ratio: var(--game-ratio);
   background: #000;
 }
 .gameFrame iframe {
@@ -106,7 +121,7 @@ export default {
   border: 0;
   padding: 0;
   cursor: pointer;
-  /* show the whole picture; the box is game-shaped (900:780), the picture wider */
+  /* show the whole picture, even when it is a different shape from the game */
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;

@@ -16,7 +16,7 @@ Vue.use(VueGtag, {
   config: { id: "UA-59149788-1" }
 });
 
-const routes = [{ path: '/', component: home }, { path: '/projects', name: 'Projects', component: projects }, { path: '/play', name: 'Play', component: play }];
+const routes = [{ path: '/', component: home }, { path: '/projects', name: 'Projects', component: projects }, { path: '/play', name: 'Play', component: play }, { path: '/play/:game', component: play }];
 
 const router = new vueRouter({
   routes,
